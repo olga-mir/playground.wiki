@@ -46,11 +46,11 @@ Where is this https://github.com/akuity/argocd-mcp MCP code executed and what is
       ],
 ```
 
-<img width="500" alt="stdio-mcp-tool" src="https://github.com/user-attachments/assets/adb21a79-21be-416a-9525-c1721564f94b" />
+<img width="650" alt="stdio-mcp-tool" src="https://github.com/user-attachments/assets/adb21a79-21be-416a-9525-c1721564f94b" />
 
 So behind the scenes, it's just plain boring HTTP requests from our point of view. ArgoCD isn't even aware of what higher-level flow the requests are coming from. These are just standard REST API endpoints.
 
-<img width="600" alt="Screenshot 2025-06-15 at 4 53 22 pm" src="https://github.com/user-attachments/assets/7d853f51-292d-4cc7-ba9f-3e064c9b2598" />
+<img width="800" alt="Screenshot 2025-06-15 at 4 53 22 pm" src="https://github.com/user-attachments/assets/7d853f51-292d-4cc7-ba9f-3e064c9b2598" />
 
 This is an example of a stdio MCP server. Next, let's look at an MCP server hosted in the cluster.
 
