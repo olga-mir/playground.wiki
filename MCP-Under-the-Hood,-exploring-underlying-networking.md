@@ -19,7 +19,7 @@ The setup instructions are provided in the repo and it is very standard after yo
         "ARGOCD_API_TOKEN": "<argocd_token>"
       }
     }
-``
+```
 
 And token obtained from ArgoCD server:
 ```
