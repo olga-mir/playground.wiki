@@ -14,7 +14,7 @@ This project focuses solely on Crossplane `v2.0-preview` which is in preview and
 
 # Environment Configs
 
-- multi layered approach to merge inputs, controls, settings
+- multi layered approach to merge inputs, controls, settings - https://github.com/crossplane-contrib/function-environment-configs/blob/main/diagram.png
 - 
 
 # Personas and Tenancy
