@@ -7,7 +7,9 @@ Websockets aren't strictly related but they are often compared to SSE and I need
 ## Transport Protocols
 
 **SSE**: Best for server→client notifications with automatic reconnection
+
 **HTTP Streaming**: Flexible for any server→client streaming (AI responses, downloads)
+
 **WebSockets**: Required for bidirectional communication, but more complex infrastructure
 
 Feature | Server-Sent Events (SSE) | HTTP Streaming | WebSockets
