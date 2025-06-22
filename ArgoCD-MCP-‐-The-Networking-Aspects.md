@@ -54,6 +54,14 @@ So behind the scenes, it's just plain boring HTTP requests from our point of vie
 
 This is an example of a stdio MCP server. Next, let's look at an MCP server hosted in the cluster.
 
+# Security considerations
+
+ArgoCD server is already exposed on an endpoint accessible from corporate network, and as we seen the requests are just HTTP requests and the access is governed with standard RBAC at the very least.
+
+However the authentication in this basic setup is not suited for enterprises.
+
+TODO
+
 # SSE and HTTP Streamable
 
 Note: SSE is being deprecated in favor of HTTP streaming.
