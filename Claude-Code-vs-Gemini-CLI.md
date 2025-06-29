@@ -22,7 +22,7 @@ It spend nearly 36k tokens on it. This is my fault because I included generated 
 # Correctness
 
 Not tested yet, but Claude seems more on mark than Gemini even though gemini is a google house native.
-gemini totally missed Direct VPC Egress. Even after I pointed it out, it's re-take wasn't accurate
+gemini totally missed Direct VPC Egress. Even after I pointed it out, its re-take wasn't accurate
 
 ## Deployment Testing
 
