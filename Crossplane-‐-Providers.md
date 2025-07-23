@@ -64,7 +64,7 @@ How can the same "thing" be at the same crossplane package and a docker image th
 Crossplane package (`xpkg`) and docker images are both types of OCI artefacts. OCI artefact is nothing more than a collection of "layers" with metadata. You can push a movie video file into a layer, package it as a docker image and push it to docker registry. And people were doing all sorts of weird things - if anything can be used as a database (or as a storage for this matter), it will be. (including kubernetes itself that some enterprising folks who were using managed k8s as a production-grade free database, but I digress).
 
 
-### As a Provider xpkg Package
+### Understanding the Package/Image Structure
 
 So let's look what's inside this packages. Pull this locally and inspect:
 
@@ -135,8 +135,7 @@ aha, so now we see it is a **docker image** (`vnd.docker.image`), and a **crossp
 
 tip: you can also use `docker image inspect <imageid>` but it doesn't have image types.
 
-
-### As a Docker Image
+## Crossplane Content inside Package/Image
 
 But we are really curious, aren't we? Let's run the image and see what's inside:
 
@@ -153,7 +152,7 @@ apiVersion: meta.pkg.crossplane.io/v1
 kind: Provider
 ```
 
-This is the package.yaml that is supplied by package authors. `meta.pkg.crossplane.io` is not a type available in the cluster and is not a deployable manifest. This is a common pattern to define a type for client side exclusively. This approach allows to manage the schema of internal type.
+This is the `package.yaml` that is supplied by package authors. `meta.pkg.crossplane.io` is not a type available in the cluster and `provider.yaml` is not a deployable manifest. But managing schema for internal and client-side only configuration is a common pattern making the same tools for schema management available to these type of manifests.
 
 For this provider `package.yaml` is a 20K line file, what's in there?
 
@@ -172,15 +171,48 @@ kind: CustomResourceDefinition
   name: v2services.cloudrun.gcp.upbound.io
 ```
 
-All the CRDs that this provider implements.
+All the CRDs that this provider implements, with full payloads.
 
 
-#### Running the Provider in Docker Container
+#### Running Provider in a Container
 
 
 On the provider deployment there is no `args` or `cmd`, in the default installation. The information what to execute when image is launched is available in the image itself. In `docker image inspect` you can find `entrypoint` (and other config such as path, env, and many more). This is by the way explains why you need `--entrypoint` param when running docker image locally `docker run -it --entrypoint /bin/sh af70f72afc56`, try without it and see what happens. 
 
-And inside the same container from previous section, you can see how k8s knows to run this "crossplane package" which is also a "docker image":
+
+```
+% docker image inspect af70f72afc56 | jq '.[]|.Config'
+{
+  "Hostname": "",
+  "Domainname": "",
+  "User": "65532",
+  "AttachStdin": false,
+  "AttachStdout": false,
+  "AttachStderr": false,
+  "Tty": false,
+  "OpenStdin": false,
+  "StdinOnce": false,
+  "Env": [
+    "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "USER_ID=65532",
+    "GOOGLE_TERRAFORM_USERAGENT_EXTENSION=upbound-provider-gcp/v1.14.0"
+  ],
+  "Cmd": null,
+  "Image": "",
+  "Volumes": null,
+  "WorkingDir": "/",
+  "Entrypoint": [
+    "provider"
+  ],
+  "OnBuild": null,
+  "Labels": {
+    "io.crossplane.xpkg:sha256:70d892b90bb25aa0330aec62975d1cda3dd2bd47a3513371906084e8ffa6a74b": "base",
+    "io.crossplane.xpkg:sha256:dd844e9dc563c2261f04310eb2370c15e9629a85057283e8e25461b83bffd455": "upbound"
+  }
+}
+```
+
+And inside the same container from previous section, you can see how k8s runs this "crossplane package" which is also a "docker image":
 
 ```
 ~ $ which provider
@@ -236,7 +268,7 @@ v2services                                              cloudrun.gcp.upbound.io/
 
 These types that didn't exist before the provider installation. `crossplane-rbac-manager` can automate roles for these new types as described here: https://docs.crossplane.io/latest/concepts/pods/#rbac-manager-pod
 
-When Crossplane installs a provider it also creates a resource `providerrevision` for that provider revision, as the name suggests. CRDs are attached to a providerRevision because they can change from one revision to next.
+When Crossplane installs a provider it also creates a resource `providerrevision` for that provider revision, as the name suggests. CRDs are attached to a providerRevision because they can change from one revision to the next.
 
 ```
 % k get providerrevision crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4 -o yaml | yq .status.objectRefs
@@ -296,6 +328,7 @@ and corresponding bindings are created too. Provider pod of this revision will b
 <a href="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" target="_blank">
   <img src="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" />
 </a>
+
 
 
 **CRDs created by Crossplane itself:**
