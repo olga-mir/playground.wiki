@@ -278,6 +278,17 @@ crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:system
 
 and corresponding bindings are created too. Provider pod of this revision will be using `crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:system` role bound to the SA which also carries revision information in its name.
 
+Logs to illustrate the above. 
+
+**ClusterRoles and Bindings created by RBAC manager:**
+
+<img width="2042" height="434" alt="Screenshot 2025-07-23 at 9 08 05 pm" src="https://github.com/user-attachments/assets/894995ea-15d4-4e68-beab-4ed071b11fc3" />
+
+** CRDs created by Crossplane itself:**
+
+This also shows role aggregation in action.
+
+<img width="1934" height="662" alt="Screenshot 2025-07-23 at 9 13 32 pm" src="https://github.com/user-attachments/assets/7b1f37b0-36ec-4e2c-b2af-9a34271ba2a2" />
 
 
 
