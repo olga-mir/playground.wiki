@@ -173,6 +173,7 @@ kind: CustomResourceDefinition
 
 All the CRDs that this provider implements, with full payloads.
 
+Read more on [Crossplane Package Design](https://github.com/crossplane/crossplane/blob/b98b81cd96886df1038508800dc574f0ad5e821f/design/one-pager-package-format-v2.md)
 
 #### Running Provider in a Container
 
