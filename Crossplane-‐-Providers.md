@@ -206,8 +206,9 @@ Flags:
 
 ## Provider Resources and RBAC
 
-
 That was a deep-dive to the depth of the package/image. Let's get to the surface and explore what happens on k8s level. The knowledge covered in the above sections will come in handy.
+
+### CRDs
 
 When provider is installed we get all CRDs that this provider implements. 
 
@@ -235,10 +236,10 @@ v2services                                              cloudrun.gcp.upbound.io/
 
 These types that didn't exist before the provider installation. `crossplane-rbac-manager` can automate roles for these new types as described here: https://docs.crossplane.io/latest/concepts/pods/#rbac-manager-pod
 
-When crossplane installs a provider it also creates a resource `providerrevision` for that provider revision, as the name suggests. CRDs are attached to a providerRevision because they can change from one revision to next.
+When Crossplane installs a provider it also creates a resource `providerrevision` for that provider revision, as the name suggests. CRDs are attached to a providerRevision because they can change from one revision to next.
 
 ```
-% k get providerrevision crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4 -o yaml | yq .status.objectRefs                                                                                                                                                          develop 20:43:53
+% k get providerrevision crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4 -o yaml | yq .status.objectRefs
 - apiVersion: apiextensions.k8s.io/v1
   kind: CustomResourceDefinition
   name: v2services.cloudrun.gcp.upbound.io
