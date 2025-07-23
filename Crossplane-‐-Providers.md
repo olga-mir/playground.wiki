@@ -208,8 +208,92 @@ Flags:
 ```
 
 
+## Provider Installation - Resources
 
-## Packaging and installation
+That was a deep-dive to the depth of the package/image. Let's get to the surface and explore what happens on k8s level. The knowledge covered in the above sections will come in handy.
+
+When provider is installed we get all CRDs that this provider implements. 
+
+Each provider will also define its own `providerConfig` and `providerConfigUsages`. There is no way to get all `providerConfigs` with basic kubectl across all providers. e.g.
+
+```
+providerconfigs                                         gcp.upbound.io/v1beta1                        false        ProviderConfig
+providerconfigusages                                    gcp.upbound.io/v1beta1                        false        ProviderConfigUsage
+providerconfigs                                         github.upbound.io/v1beta1                     false        ProviderConfig
+providerconfigusages                                    github.upbound.io/v1beta1                     false        ProviderConfigUsage
+providerconfigs                                         kubernetes.crossplane.io/v1alpha1             false        ProviderConfig
+providerconfigusages                                    kubernetes.crossplane.io/v1alpha1             false        ProviderConfigUsage
+```
+
+And back to our Cloud Run provider, these are the resources that we can now use either directly or in compositions:
+```
+% k api-resources | grep cloudrun 
+domainmappings                                          cloudrun.gcp.upbound.io/v1beta2               false        DomainMapping
+serviceiammembers                                       cloudrun.gcp.upbound.io/v1beta2               false        ServiceIAMMember
+services                                                cloudrun.gcp.upbound.io/v1beta2               false        Service
+v2jobs                                                  cloudrun.gcp.upbound.io/v1beta2               false        V2Job
+v2services                                              cloudrun.gcp.upbound.io/v1beta2               false        V2Service
+```
+
+These are all new types. `crossplane-rbac-manager` can automate roles for these new types as described here: https://docs.crossplane.io/latest/concepts/pods/#rbac-manager-pod
+
+When crossplane installs a provider it also creates a resource `providerrevision` for that provider revision, as the name suggests.
+
+```
+% k get providerrevision crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4 -o yaml | yq .status.objectRefs                                                                                                                                                          develop 20:43:53
+- apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  name: v2services.cloudrun.gcp.upbound.io
+  uid: b744cc1b-9185-4b1b-baa3-f15ae24cf783
+- apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  name: v2jobs.cloudrun.gcp.upbound.io
+  uid: c2421cd8-8fba-4e4e-afac-fd220c54f699
+- apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  name: services.cloudrun.gcp.upbound.io
+  uid: 0b898215-8dd8-46e1-9373-38578268472d
+- apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  name: serviceiammembers.cloudrun.gcp.upbound.io
+  uid: a76fd78e-c840-43f5-8299-df8684c7a379
+- apiVersion: apiextensions.k8s.io/v1
+  kind: CustomResourceDefinition
+  name: domainmappings.cloudrun.gcp.upbound.io
+  uid: 91b67614-e270-4665-b75c-2f2181788f51
+```
+
+And we already saw how crossplane pod knows this before the provider is even run
+
+### Crossplane roles
+
+When the provider is being born, new RBAC resrouces are created for it automatically (if not disabled).
+
+```
+% k get clusterrole | grep crossplane 
+...
+crossplane-admin                                                                                2025-07-23T08:07:18Z
+crossplane-browse                                                                               2025-07-23T08:07:18Z
+crossplane-edit                                                                                 2025-07-23T08:07:18Z
+crossplane-rbac-manager                                                                         2025-07-23T08:07:18Z
+crossplane-view                                                                                 2025-07-23T08:07:18Z
+crossplane:aggregate-to-admin                                                                   2025-07-23T08:07:18Z
+crossplane:aggregate-to-browse                                                                  2025-07-23T08:07:18Z
+crossplane:aggregate-to-edit                                                                    2025-07-23T08:07:18Z
+crossplane:aggregate-to-view                                                                    2025-07-23T08:07:18Z
+...
+```
+
+These are base roles, and Crossplane then uses k8s aggregated roles feature. When a new provider revision is created a set of new clusterroles  is defined: 
+```
+crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:aggregate-to-edit     2025-07-23T08:08:27Z
+crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:aggregate-to-view     2025-07-23T08:08:27Z
+crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:system                2025-07-23T08:08:27Z
+```
+
+and corresponding bindings are created too. Provider pod of this revision will be using `crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:system` role bound to the SA which also carries revision information in its name.
+
+
 
 
 ## Upjet Framework
@@ -223,4 +307,4 @@ Flags:
 
 https://github.com/crossplane/crossplane/blob/b98b81cd96886df1038508800dc574f0ad5e821f/design/one-pager-package-format-v2.md 
 
-
+https://github.com/crossplane/crossplane/blob/main/contributing/guide-provider-development.md - building a provider. However using something like template-provider should provide this OOTB.
