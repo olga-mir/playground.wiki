@@ -283,13 +283,13 @@ Logs to illustrate the above.
 **ClusterRoles and Bindings created by RBAC manager:**
 
 <img width="950" alt="Screenshot 2025-07-23 at 9 08 05 pm" src="https://github.com/user-attachments/assets/894995ea-15d4-4e68-beab-4ed071b11fc3" />
+<a href="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" target="_blank">
+  <img src="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" />
+</a>
 
-** CRDs created by Crossplane itself:**
+**CRDs created by Crossplane itself:**
 
 This also shows role aggregation in action.
-
-<img width="950" alt="Screenshot 2025-07-23 at 9 13 32 pm" src="https://github.com/user-attachments/assets/7b1f37b0-36ec-4e2c-b2af-9a34271ba2a2" />
-
 
 <a href="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac-and-crd.png?raw=true" target="_blank">
   <img src="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac-and-crd.png?raw=true" />
