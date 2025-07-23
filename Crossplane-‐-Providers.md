@@ -60,11 +60,13 @@ CONTAINER         IMAGE
 package-runtime   xpkg.crossplane.io/crossplane-contrib/provider-gcp-cloudrun:v1.14.0
 ```
 
-Crossplane package (xpkg) and docker images are both types of OCI artefacts. OCI artefact is nothing more than a collection of "layers" with a bit of metadata. You can copy a video into a layer and package it as a docker image. And people were doing all sorts of weird things - if anything can be used as a database (or as a storage for this matter), it will be.
+Crossplane package (xpkg) and docker images are both types of OCI artefacts. OCI artefact is nothing more than a collection of "layers" with metadata and structure. You can push a a movie video file into a layer, package it as a docker image and push to docker registry. And people were doing all sorts of weird things - if anything can be used as a database (or as a storage for this matter), it will be. (including kubernetes itself that was used as database by some enterprising folks, but I digress).
+
 
 ### Provider package OCI mediaType
 
 So let's look what's inside this packages. Pull this locally and inspect:
+
 ```bash
 % docker manifest inspect xpkg.crossplane.io/crossplane-contrib/provider-gcp-cloudrun:v1.14.0
 ```
@@ -85,18 +87,13 @@ will produce:
       },
       {
          "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
-         "size": 1171,
-         "digest": "sha256:4c4f48db16ec2e48034fdeaa1d39a413fa176db59c1cac529acfbe3ed4fad6ce",
-         "platform": {
-            "architecture": "arm64",
-            "os": "linux"
-         }
+         "digest": "... similar content for arm....",
       }
    ]
 }
 ```
 
-This is a multi-platform build so we need to work a bit harder.
+This is a multi-platform build so we'll need to work a bit harder.
 
 ```
 % docker manifest inspect xpkg.crossplane.io/crossplane-contrib/provider-gcp-cloudrun@sha256:6ed08df713f395bf0ce37f165dfa6cb3f3114d0db7e172a0b0c1fcc4e55899c7 | jq '{mediaType, config: {mediaType: .config.mediaType}, layers: [.layers[] | {mediaType, annotations}]}'
@@ -111,11 +108,9 @@ produces:
   "layers": [
     {
       "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-      "annotations": null
     },
     {
       "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-      "annotations": null
     },
     {
       "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
@@ -131,13 +126,12 @@ produces:
     },
     {
       "mediaType": "application/vnd.docker.image.rootfs.diff.tar.gzip",
-      "annotations": null
     }
   ]
 }
 ```
 
-aha, so now we see it is a docker image (`vnd.docker.image`), and it is a crossplane package as seen from the annotations. 
+aha, so now we see it is a **docker image** (`vnd.docker.image`), and it is a **crossplane package** as seen from the annotations. 
 
 * layer1 - base image
 * layer2 - crossplane base package
@@ -145,6 +139,7 @@ aha, so now we see it is a docker image (`vnd.docker.image`), and it is a crossp
 * layer4 - largest layer (61MB) which is likely the "meat of it"
 
 tip: you can also use `docker image inspect <imageid>` but it doesn't have image types.
+
 
 ### Inside docker container
 
@@ -182,7 +177,7 @@ All the CRDs that this provider implements.
 
 ### As a docker image that provider pod runs
 
-On the provider deployment there is no `args` or `cmd`, in the default installation. The information what to execute when image is launched is available in the image itself. In `docker image inspect` you can find `entrypoint` (and other config such as path, env, and many more)
+On the provider deployment there is no `args` or `cmd`, in the default installation. The information what to execute when image is launched is available in the image itself. In `docker image inspect` you can find `entrypoint` (and other config such as path, env, and many more). This is by the way explains why you need `--entrypoint` param when running docker image locally `docker run -it --entrypoint /bin/sh af70f72afc56`, try without it and see what happens. 
 
 And inside the same container from previous section, you can see how k8s knows to run this "crossplane package" which is also a "docker image":
 
@@ -208,7 +203,7 @@ Flags:
 ```
 
 
-## Provider Installation - Resources
+## Provider Resources and RBAC
 
 That was a deep-dive to the depth of the package/image. Let's get to the surface and explore what happens on k8s level. The knowledge covered in the above sections will come in handy.
 
@@ -249,25 +244,14 @@ When crossplane installs a provider it also creates a resource `providerrevision
   kind: CustomResourceDefinition
   name: v2jobs.cloudrun.gcp.upbound.io
   uid: c2421cd8-8fba-4e4e-afac-fd220c54f699
-- apiVersion: apiextensions.k8s.io/v1
-  kind: CustomResourceDefinition
-  name: services.cloudrun.gcp.upbound.io
-  uid: 0b898215-8dd8-46e1-9373-38578268472d
-- apiVersion: apiextensions.k8s.io/v1
-  kind: CustomResourceDefinition
-  name: serviceiammembers.cloudrun.gcp.upbound.io
-  uid: a76fd78e-c840-43f5-8299-df8684c7a379
-- apiVersion: apiextensions.k8s.io/v1
-  kind: CustomResourceDefinition
-  name: domainmappings.cloudrun.gcp.upbound.io
-  uid: 91b67614-e270-4665-b75c-2f2181788f51
+....
 ```
 
-And we already saw how crossplane pod knows this before the provider is even run
+And we already saw how crossplane pod has this information before the provider pod is even started.
 
 ### Crossplane roles
 
-When the provider is being born, new RBAC resrouces are created for it automatically (if not disabled).
+When the provider is being born, new RBAC resources are created for it automatically (if not disabled).
 
 ```
 % k get clusterrole | grep crossplane 
@@ -285,6 +269,7 @@ crossplane:aggregate-to-view                                                    
 ```
 
 These are base roles, and Crossplane then uses k8s aggregated roles feature. When a new provider revision is created a set of new clusterroles  is defined: 
+
 ```
 crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:aggregate-to-edit     2025-07-23T08:08:27Z
 crossplane:provider:crossplane-contrib-provider-gcp-cloudrun-e81f3141feb4:aggregate-to-view     2025-07-23T08:08:27Z
