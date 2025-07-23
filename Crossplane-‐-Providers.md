@@ -175,7 +175,7 @@ kind: CustomResourceDefinition
 All the CRDs that this provider implements.
 
 
-### As a docker image that provider pod runs
+#### Running the Provider in Docker Container
 
 
 On the provider deployment there is no `args` or `cmd`, in the default installation. The information what to execute when image is launched is available in the image itself. In `docker image inspect` you can find `entrypoint` (and other config such as path, env, and many more). This is by the way explains why you need `--entrypoint` param when running docker image locally `docker run -it --entrypoint /bin/sh af70f72afc56`, try without it and see what happens. 
