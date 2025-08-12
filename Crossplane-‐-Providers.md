@@ -326,8 +326,8 @@ and corresponding bindings are created too. Provider pod of this revision will b
 **ClusterRoles and Bindings created by RBAC manager:**
 
 
-<a href="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" target="_blank">
-  <img src="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac.png?raw=true" />
+<a href="https://github.com/olga-mir/playground/blob/main/docs/images/crossplane-rbac.png?raw=true" target="_blank">
+  <img src="https://github.com/olga-mir/playground/blob/main/docs/images/crossplane-rbac.png?raw=true" />
 </a>
 
 
@@ -338,8 +338,8 @@ and corresponding bindings are created too. Provider pod of this revision will b
 This also shows role aggregation in action.
 
 
-<a href="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac-and-crd.png?raw=true" target="_blank">
-  <img src="https://github.com/olga-mir/playground/blob/develop/docs/images/crossplane-rbac-and-crd.png?raw=true" />
+<a href="https://github.com/olga-mir/playground/blob/main/docs/images/crossplane-rbac-and-crd.png?raw=true" target="_blank">
+  <img src="https://github.com/olga-mir/playground/blob/main/docs/images/crossplane-rbac-and-crd.png?raw=true" />
 </a>
 
 ## Upjet Framework
