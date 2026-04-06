@@ -1,4 +1,4 @@
-# Gemma3 20B in Docker Model Runner
+# Gemma3 4B in Docker Model Runner
 
 A standout example of an arrogantly confident hallucination from an LLM, a small one but gives some glimpse into its operation mode.
 
