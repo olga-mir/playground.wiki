@@ -19,7 +19,14 @@ Even though `service.name` attribute is set for gemini spans as well, something 
 
 Both traces are fairly simple, linear task. Not sure why Gemini appears indented while Claude looks streamlined. Both feel correct in their own right, but Claude's is definitely easier on the stomach.
 
+Claude Code:
+
+
 <img style="max-width: 750px; height: auto;" alt="otel-claude-code-trace" src="https://github.com/user-attachments/assets/f4390554-b227-4abe-99b0-08936a02dd61" />
+
+
+gemini-cli:
+
 
 <img style="max-width: 750px; height: auto;" alt="logs-otel-gemini-cli" src="https://github.com/user-attachments/assets/e90c3d57-2f96-49c3-9f2a-41e5105af721" />
 
@@ -38,26 +45,28 @@ Easy to navigate from one form to another.
 
 
 
-## Mics
+## Misc
 
-gemini is often doing some "experiements" not sure what that is yet, but I am all for experiments too! 89 of them in many cases:
+gemini is often doing some "experiments" not sure what that is yet, but I am all for experiments too! 89 of them in many cases:
 
-<img style="max-width: 750px; height: auto;" alt="Screenshot 2026-04-19 at 10 48 27 am" src="https://github.com/user-attachments/assets/e2ba3aaf-4647-49e1-a6ab-de8dd566f018" />
+<img style="max-width: 400px; height: auto;" alt="Screenshot 2026-04-19 at 10 48 27 am" src="https://github.com/user-attachments/assets/e2ba3aaf-4647-49e1-a6ab-de8dd566f018" />
 
 ### Complexity rating.
 
-The task is to create implementation plan for https://github.com/olga-mir/playground/issues/70 which is a big refactor for this project.
+The gemini-cli task in this trace was to create implementation plan for https://github.com/olga-mir/playground/issues/70 which is a big refactor for this project. Interesting that the range was capped to 90, despite code rubric scale is 0-100.
 
 System prompt that led me find this code: https://github.com/google-gemini/gemini-cli/blob/8573650253888a252500856e240385ff8a2553c8/packages/core/src/routing/strategies/numericalClassifierStrategy.ts#L46
 
 <img style="max-width: 750px; height: auto;" alt="Screenshot 2026-04-19 at 12 38 54 pm" src="https://github.com/user-attachments/assets/20d24c45-227f-4055-8546-1d648f53fbf3" />
 
+
 Outcome and reasoning: 
+
 
 <img style="max-width: 750px; height: auto;" alt="Screenshot 2026-04-19 at 12 38 41 pm" src="https://github.com/user-attachments/assets/a87566ab-c800-41d5-b026-c57223ed6121" />
 
 
 ## And yes, `yaml` is a Programming Language!
 
-<img style="max-width: 600px; height: auto;" alt="yaml-programming-language" src="https://github.com/user-attachments/assets/c73b5aa3-18a5-4e64-a0f1-38ca5cb11782" />
+<img style="max-width: 500px; height: auto;" alt="yaml-programming-language" src="https://github.com/user-attachments/assets/c73b5aa3-18a5-4e64-a0f1-38ca5cb11782" />
 
