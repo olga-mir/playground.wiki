@@ -11,16 +11,16 @@ https://geminicli.com/docs/cli/telemetry/
 With a little bit of tinkering, primarily about auth and connection to my GCP project, it was up and running very quickly, showing up in traces. 
 Even though `service.name` attribute is set for gemini spans as well, something is still missing, so the second line in the services after `claude-code` is gemini-cli.
 
-<img width="750px" alt="trace-explorer-annotated" src="https://github.com/user-attachments/assets/5bf82bb3-cccb-4120-b959-898fcd5e2b8c" />
+<img style="max-width: 750px; height: auto;" alt="trace-explorer-annotated" src="https://github.com/user-attachments/assets/5bf82bb3-cccb-4120-b959-898fcd5e2b8c" />
 
 
 ## Looking inside trace
 
 Both traces are fairly simple, linear task. Not sure why Gemini appears indented while Claude looks streamlined. Both feel correct in their own right, but Claude's is definitely easier on the stomach.
 
-<img width="750px" alt="otel-claude-code-trace" src="https://github.com/user-attachments/assets/f4390554-b227-4abe-99b0-08936a02dd61" />
+<img style="max-width: 750px; height: auto;" alt="otel-claude-code-trace" src="https://github.com/user-attachments/assets/f4390554-b227-4abe-99b0-08936a02dd61" />
 
-<img width="750px" alt="logs-otel-gemini-cli" src="https://github.com/user-attachments/assets/e90c3d57-2f96-49c3-9f2a-41e5105af721" />
+<img style="max-width: 750px; height: auto;" alt="logs-otel-gemini-cli" src="https://github.com/user-attachments/assets/e90c3d57-2f96-49c3-9f2a-41e5105af721" />
 
 ## Observability Analytics
 
@@ -52,4 +52,8 @@ Outcome and reasoning:
 
 <img width="750" alt="Screenshot 2026-04-19 at 12 38 41 pm" src="https://github.com/user-attachments/assets/a87566ab-c800-41d5-b026-c57223ed6121" />
 
+
+## And yes, `yaml` is a Programming Language!
+
+<img width="719" height="112" alt="yaml-programming-language" src="https://github.com/user-attachments/assets/c73b5aa3-18a5-4e64-a0f1-38ca5cb11782" />
 
